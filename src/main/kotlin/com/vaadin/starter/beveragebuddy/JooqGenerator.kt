@@ -12,6 +12,11 @@ import org.jooq.meta.jaxb.Target
  * 1. Uncomment the `jooq-meta` and `jooq-codegen` in `build.gradle.kts` and load Gradle changes in IDEA
  * 2. Uncomment the code blocks in this file.
  * 3. Run the app. The code will be generated on app start.
+ *
+ * After a jOOQ upgrade the committed classes may not compile, so the app can't start to run this.
+ * Run this configuration from a scratch project instead, once with the old jOOQ version and once
+ * with the new: the old output diffed against the committed files is exactly the hand edits
+ * (AGENTS.md, Invariants), a patch to apply onto the new output.
  */
 object JooqGenerator {
     fun generate() {

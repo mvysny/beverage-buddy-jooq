@@ -42,6 +42,8 @@ Packages under `com.vaadin.starter.beveragebuddy`:
 
 Resources: Flyway SQL in `src/main/resources/db/migration`; CSS in `src/main/resources/webapp`.
 
+`Procfile`, `system.properties`, the `stage` task — what a Heroku buildpack reads, v-herd.app's included ([Shepherd's guide](https://mvysny.github.io/shepherd-traefik/user/prepare-your-repo.html)); `settings.gradle.kts` names the project, so the Procfile's path holds in any folder.
+
 ## Conventions
 
 - **Kotlin, Vaadin Flow on Vaadin Boot.** Servlet pieces register by annotation (`@WebListener`, `@WebServlet`); the Vaadin init listener through `META-INF/services`.
@@ -58,7 +60,8 @@ Resources: Flyway SQL in `src/main/resources/db/migration`; CSS in `src/main/res
 - `./gradlew run` — the app at http://localhost:8080 (or `main()` in `Main.kt` from the IDE).
 - `./gradlew test` — all tests.
 - `./gradlew test --tests 'com.vaadin.starter.beveragebuddy.ui.CategoriesListTest'` — one class; `--tests '*CategoriesListTest.grid*'` — matching methods.
-- `./gradlew clean build -Pvaadin.productionMode` — production build into `build/distributions/app.tar`; what CI runs (`.github/workflows/gradle.yml`, Ubuntu and Windows × JDK 21 and 25).
+- `./gradlew clean build -Pvaadin.productionMode` — production build into `build/distributions/beverage-buddy-jooq.tar`; what CI runs (`.github/workflows/gradle.yml`, Ubuntu and Windows × JDK 21 and 25).
+- `./gradlew stage` — what a Heroku buildpack runs: production, installed into `build/install/beverage-buddy-jooq`, which the `Procfile` starts.
 - `docker build -t test/beverage-buddy-jooq:latest .` — the production image (`Dockerfile`).
 - `design/verify_design_tripwires.sh` — checks this doc layer; CI runs it in a job of its own.
 

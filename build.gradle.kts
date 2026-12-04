@@ -6,7 +6,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 // Original project: https://github.com/vaadin/beverage-starter-flow
 
 plugins {
-    kotlin("jvm") version "2.4.20"
+    kotlin("jvm") version "2.5.0"
     application
     alias(libs.plugins.vaadin)
 }
@@ -23,6 +23,13 @@ tasks.withType<Test> {
         // to see the exception stacktraces of failed tests in the CI console
         exceptionFormat = TestExceptionFormat.FULL
     }
+}
+
+// A Heroku buildpack, v-herd.app's included, runs `./gradlew stage`: production keyed on that task's
+// name keeps `./gradlew run` a development build, and `-Pvaadin.productionMode` still wins for any
+// task. Above `dependencies`, which reads it to leave out vaadin-dev.
+vaadin {
+    productionMode = gradle.startParameter.taskNames.contains("stage")
 }
 
 dependencies {
@@ -71,4 +78,13 @@ java {
 
 application {
     mainClass = "com.vaadin.starter.beveragebuddy.MainKt"
+}
+
+// What a Heroku buildpack runs; the Procfile starts what it installs. The group is load-bearing:
+// Heroku's Cloud Native Gradle buildpack finds the task through `./gradlew tasks`, which lists
+// grouped tasks only.
+tasks.register("stage") {
+    group = "build"
+    description = "Installs the app built for production, for a Heroku buildpack"
+    dependsOn(tasks.installDist)
 }

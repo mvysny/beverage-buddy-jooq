@@ -50,6 +50,5 @@ class Toolbar(createCaption: String) : KComposite() {
     }
 }
 
-@VaadinDsl
 fun (@VaadinDsl HasComponents).toolbarView(createCaption: String, block: (@VaadinDsl Toolbar).() -> Unit = {})
         = init(Toolbar(createCaption), block)
